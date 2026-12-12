@@ -1,0 +1,11 @@
+# Jekyllの生成物・キャッシュ
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# Bundler
+vendor/
+.bundle/
+
+# ローカル用バッチファイル
+delete-gone-branches.bat

@@ -3,9 +3,12 @@ description: 大阪府門真市の寿書道教室の公式ホームページで�
 lang: ja
 url: "https://kotobukishodou.github.io"
 baseurl: ""
+# github-pagesのデフォルトテーマ（minima）が自前のCSSと競合するためテーマを使わない
+theme: null
 
 exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
   - README.md
+  - delete-gone-branches.bat
