@@ -7,10 +7,39 @@
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".global-nav");
   if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    var setOpen = function (open) {
+      nav.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute(
+        "aria-label",
+        open ? "メニューを閉じる" : "メニューを開く"
+      );
+    };
+
+    toggle.addEventListener("click", function () {
+      setOpen(!nav.classList.contains("open"));
     });
+
+    nav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    window
+      .matchMedia("(min-width: 721px)")
+      .addEventListener("change", function (event) {
+        if (event.matches) {
+          setOpen(false);
+        }
+      });
   }
 
   // フッターの年表示

@@ -9,3 +9,12 @@ vendor/
 
 # ローカル用バッチファイル
 delete-gone-branches.bat
+
+# バッチファイル
+*.bat
+
+# OSのゴミファイル
+Thumbs.db
+.DS_Store
+
+Gemfile.lock
