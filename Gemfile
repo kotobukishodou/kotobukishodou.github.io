@@ -14,3 +14,7 @@ gem "webrick"
 
 # Windows環境での実行に必要
 gem "tzinfo-data", platforms: [:mingw, :mswin, :x64_mingw, :jruby]
+
+# github-pages gemはsafe modeを強制し_pluginsを読み込まないため、
+# ローカル実行時にBundler経由でRuby 4.0互換コードを読み込む。
+require_relative "_plugins/ruby4_compat"
