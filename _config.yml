@@ -11,3 +11,4 @@ exclude:
   - Gemfile.lock
   - vendor
   - README.md
+  - delete-gone-branches.bat
