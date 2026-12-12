@@ -1,0 +1,11 @@
+title: 寿書道教室
+description: 大阪府門真市の寿書道教室の公式ホームページです。講師紹介や稽古日、アクセスをご案内します。
+lang: ja
+url: "https://kotobukishodou.github.io"
+baseurl: ""
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
