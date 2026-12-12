@@ -3,6 +3,8 @@ description: 大阪府門真市の寿書道教室の公式ホームページで�
 lang: ja
 url: "https://kotobukishodou.github.io"
 baseurl: ""
+timezone: Asia/Tokyo
+future: true
 # github-pagesのデフォルトテーマ（minima）が自前のCSSと競合するためテーマを使わない
 theme: null
 
@@ -12,3 +14,17 @@ exclude:
   - vendor
   - README.md
   - delete-gone-branches.bat
+  - templates
+
+# _blogフォルダのHTMLをブログ記事として自動でページ化する
+collections:
+  blog:
+    output: true
+    permalink: /blog/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: blog
+    values:
+      layout: post

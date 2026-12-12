@@ -148,15 +148,8 @@ main {
 
 .hero {
   text-align: center;
-  padding: 72px 16px 56px;
+  padding: 56px 16px;
   border-bottom: 1px solid var(--line);
-}
-
-.hero .catch {
-  font-size: clamp(1.8rem, 5vw, 2.8rem);
-  letter-spacing: 0.3em;
-  margin: 0 0 16px;
-  font-weight: 600;
 }
 
 .hero .lead {
@@ -345,6 +338,74 @@ section {
   min-width: 6em;
   color: var(--ink-soft);
   letter-spacing: 0.15em;
+}
+
+/* ブログ */
+.blog-list {
+  display: grid;
+  gap: 20px;
+}
+
+.blog-list-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 24px 28px;
+}
+
+.blog-list-item h2,
+.blog-list-item h3 {
+  margin: 4px 0 8px;
+  letter-spacing: 0.12em;
+}
+
+.blog-list-item h2 a,
+.blog-list-item h3 a {
+  text-decoration: none;
+}
+
+.blog-list-item h2 a:hover,
+.blog-list-item h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.blog-list-item p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.blog-date {
+  margin: 0;
+  color: var(--ink-soft);
+  letter-spacing: 0.12em;
+}
+
+.blog-body h2 {
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: 0.15em;
+}
+
+.blog-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.blog-back {
+  margin-top: 56px;
+}
+
+.blog-back a,
+a.more {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.blog-back a:hover,
+a.more:hover {
+  text-decoration: underline;
 }
 
 /* ---------- フッター ---------- */

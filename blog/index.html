@@ -1,0 +1,21 @@
+---
+layout: page
+title: ブログ
+description: 寿書道教室からのお知らせ。展覧会などの情報を不定期に掲載します。
+lead: 展覧会などのお知らせを不定期に掲載します。
+permalink: /blog/
+---
+{% assign posts = site.blog | sort: "date" | reverse %}
+{% if posts.size > 0 %}
+<div class="blog-list">
+  {% for post in posts %}
+  <article class="blog-list-item">
+    <p class="blog-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y年%m月%d日" }}</time></p>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p>現在、記事はありません。</p>
+{% endif %}
