@@ -67,6 +67,8 @@ bundle exec jekyll serve --host 0.0.0.0
 
 生成物 `_site/` はコミットしません（`.gitignore` で除外済み）。
 
+ローカルのRuby 4.0では、旧Liquidが呼ぶ削除済みの `tainted?` / `untaint` を `_plugins/ruby4_compat.rb` で補います。GitHub Pages側ではカスタムプラグインは読み込まれません。
+
 ## 運用
 
 - 変更は開発者（Nisigma）が内容ごとにブランチを切ってコミットします。

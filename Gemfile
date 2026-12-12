@@ -1,7 +1,6 @@
 source "https://rubygems.org"
 
-# Ruby 4.0で削除されたtainted?を使うLiquid 4.0.3を避けるため、Liquid 4.0.4を含む版を指定
-gem "github-pages", "~> 233", group: :jekyll_plugins
+gem "github-pages", group: :jekyll_plugins
 gem "bigdecimal"
 gem "ostruct"
 
@@ -10,7 +9,7 @@ gem "csv"
 gem "base64"
 gem "logger"
 
-# Ruby 3.0以降で標準ライブラリから外れたため明示的に追加（Jekyllのserveが要求）
+# Ruby 3.0以降で標準ライブラリから外れたため明示的に追加（Jekyll 3.9のserveが要求）
 gem "webrick"
 
 # Windows環境での実行に必要
