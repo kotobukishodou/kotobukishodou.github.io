@@ -9,9 +9,10 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
   {% include header.html %}
 
-  <main>
+  <main id="main-content" tabindex="-1">
 {{ content }}
   </main>
 
