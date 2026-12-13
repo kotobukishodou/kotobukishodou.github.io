@@ -18,7 +18,8 @@
 │   └── schedule.yml        # 毎月の稽古日（ここだけ書き換える）
 ├── _includes/
 │   ├── header.html         # 共通ヘッダー
-│   └── footer.html         # 共通フッター
+│   ├── footer.html         # 共通フッター
+│   └── image.html          # 画像表示（WebP＋JPG/PNG）
 ├── _layouts/
 │   ├── default.html        # 共通レイアウト
 │   ├── page.html           # 通常ページ用レイアウト
@@ -46,6 +47,33 @@
 4. コミットしてマージすると、Jekyllが記事ページを自動生成し、ブログ一覧とトップページにも自動で表示されます。
 
 記事本文には、ヘッダー・フッターや `<html>` タグは不要です。本文のHTMLだけを書いてください。
+
+## 画像の追加
+
+画像ファイルは `assets/images/` に置きます。ファイル名は半角英数字とハイフンで付けます（例：`classroom-2026.jpg`）。
+
+WebPとJPG（またはPNG）の両方がある場合は、同じ名前で置きます。
+
+```text
+assets/images/classroom-2026.webp
+assets/images/classroom-2026.jpg
+```
+
+ページやブログ記事の本文では、次のように書きます。WebPに対応したブラウザではWebP、それ以外ではJPG／PNGが表示されます。
+
+```liquid
+{% include image.html src="/assets/images/classroom-2026.jpg" webp="/assets/images/classroom-2026.webp" alt="稽古の様子" caption="稽古の様子" width="1200" height="800" %}
+```
+
+- `src`：JPGまたはPNGのパス（必須）
+- `webp`：WebPのパス（省略可。省略すると `src` の画像だけを表示）
+- `alt`：画像の内容を表す代替テキスト（必須）
+- `caption`：画像の下に出す説明（省略可）
+- `width` / `height`：画像の実際のピクセル数（省略可。指定すると表示時のずれを防げます）
+- `class`：`content-image--small`（最大480px）または `content-image--medium`（最大720px）で小さく表示できます（省略可）
+- `loading`：通常は遅延読み込みです。ページ上部で最初に見せる画像だけ `loading="eager"` を指定します（省略可）
+
+JPG／PNGだけ、またはWebPだけの画像も、`webp` を省略して同じ書き方で表示できます。
 
 ## 稽古日の更新
 

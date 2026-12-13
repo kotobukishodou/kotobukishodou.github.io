@@ -1,0 +1,14 @@
+{% comment %}
+  画像表示用インクルード
+  使い方:
+  include image.html に src、webp、alt、caption、width、height を渡します。
+  src には JPG または PNG、webp には同じ画像の WebP を指定します。
+  webp、caption、width、height、class、loading は省略できます。
+{% endcomment %}
+<figure class="content-image{% if include.class %} {{ include.class }}{% endif %}">
+  <picture>
+    {% if include.webp %}<source srcset="{{ include.webp | relative_url }}" type="image/webp">{% endif %}
+    <img src="{{ include.src | relative_url }}" alt="{{ include.alt | escape }}"{% if include.width %} width="{{ include.width }}"{% endif %}{% if include.height %} height="{{ include.height }}"{% endif %} loading="{{ include.loading | default: 'lazy' }}" decoding="async">
+  </picture>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>
