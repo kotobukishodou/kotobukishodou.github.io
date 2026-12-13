@@ -10,7 +10,8 @@
 ├── pages/
 │   ├── instructor.html     # 講師紹介
 │   ├── schedule.html       # 稽古日
-│   └── access.html         # アクセス（Googleマップ）
+│   ├── access.html         # アクセス（Googleマップ）
+│   └── contact.html        # お問い合わせ（Googleフォーム）
 ├── blog/
 │   └── index.html          # ブログ一覧（記事は自動で並ぶ）
 ├── _blog/                  # ブログ記事のHTMLを入れるフォルダ
@@ -79,6 +80,10 @@ assets/images/classroom-2026.jpg
 - ページ上部で最初に見せる画像だけ、`loading="lazy"` を `loading="eager"` にします。
 
 ブログ記事用テンプレート `templates/blog-post.html` にも、コメントアウトした画像タグの見本を入れています。
+
+## お問い合わせフォーム
+
+Googleフォームを作成したら、送信メニューの埋め込み用HTMLにある `src` のURLを、`_config.yml` の `google_form_embed_url` に設定します。未設定の間は、お問い合わせページに「準備中」と表示されます。
 
 ## 稽古日の更新
 

@@ -8,6 +8,9 @@ future: true
 # github-pagesのデフォルトテーマ（minima）が自前のCSSと競合するためテーマを使わない
 theme: null
 
+# Googleフォームの埋め込みURL（未設定の場合は準備中と表示）
+google_form_embed_url: ""
+
 exclude:
   - Gemfile
   - Gemfile.lock

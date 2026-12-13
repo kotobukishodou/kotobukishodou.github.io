@@ -553,6 +553,15 @@ a.more:hover { text-decoration: underline; }
   border-top: 1px solid var(--border);
 }
 
+.contact-form {
+  display: block;
+  width: 100%;
+  height: 900px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
 /* フッター */
 .site-footer {
   background: var(--soft);
