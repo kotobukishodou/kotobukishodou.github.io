@@ -1,0 +1,17 @@
+---
+layout: page
+title: お問い合わせ
+description: 寿書道教室へのお問い合わせフォームです。
+lead: 体験・見学や入会についてのご相談はこちらからお送りください。
+---
+<p>フォームからのお問い合わせのほか、<a href="{{ '/pages/schedule.html' | relative_url }}">お稽古日</a>に直接教室へお越しいただいても構いません。</p>
+
+<section aria-labelledby="contact-form-title">
+  <h2 class="section-title" id="contact-form-title">お問い合わせフォーム</h2>
+  {% if site.google_form_embed_url and site.google_form_embed_url != "" %}
+  <iframe class="contact-form" title="寿書道教室 お問い合わせフォーム" src="{{ site.google_form_embed_url }}" loading="lazy">読み込んでいます…</iframe>
+  <p>フォームが表示されない場合は、<a href="{{ site.google_form_embed_url | replace: '?embedded=true', '' }}" target="_blank" rel="noopener">Googleフォーム</a>をからお問い合わせください。</p>
+  {% else %}
+  <p><span class="test-note">お問い合わせフォームは準備中です</span></p>
+  {% endif %}
+</section>
