@@ -367,6 +367,7 @@ a.more:hover { text-decoration: underline; }
   border-radius: 6px;
   background: #ffffff;
 }
+.blog-card[hidden] { display: none; }
 .blog-card-date {
   display: flex;
   flex-direction: column;
