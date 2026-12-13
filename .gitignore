@@ -17,4 +17,6 @@ delete-gone-branches.bat
 Thumbs.db
 .DS_Store
 
+# ローカル専用
 Gemfile.lock
+templates/
