@@ -427,6 +427,39 @@ a.more:hover { text-decoration: underline; }
   text-decoration: none;
 }
 .blog-back a:hover { text-decoration: underline; }
+.blog-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+.blog-pagination[hidden] { display: none; }
+.blog-pagination button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.blog-pagination button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+.blog-pagination button[aria-current="page"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+}
+.blog-pagination button:disabled {
+  color: #aaaaaa;
+  cursor: default;
+}
 .blog-empty {
   padding: 48px 20px;
   border: 1px solid var(--border);
