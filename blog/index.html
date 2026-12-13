@@ -1,0 +1,88 @@
+---
+layout: default
+title: ブログ
+description: 寿書道教室からのお知らせ。展覧会などの情報を不定期に掲載します。
+permalink: /blog/
+---
+{% assign posts = site.blog | sort: "date" | reverse %}
+<div class="blog-page">
+  <header class="blog-header">
+    <p class="blog-kicker">KOTOBUKI SHODO KYOSHITSU</p>
+    <h1 class="page-title">ブログ</h1>
+    <p class="page-lead">展覧会などのお知らせを不定期に掲載します。</p>
+  </header>
+
+  <div class="blog-layout">
+    <section class="blog-feed" aria-label="記事一覧">
+      {% if posts.size > 0 %}
+      <div class="blog-list">
+        {% for post in posts %}
+        <article class="blog-card">
+          <div class="blog-card-date" aria-hidden="true">
+            <span class="blog-card-year">{{ post.date | date: "%Y" }}</span>
+            <span class="blog-card-day">{{ post.date | date: "%m/%d" }}</span>
+          </div>
+          <div class="blog-card-body">
+            <p class="blog-meta">
+              <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y年%m月%d日" }}</time>
+              {% if post.category %}<span class="blog-category">{{ post.category }}</span>{% endif %}
+            </p>
+            <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+            {% if post.description %}<p class="blog-excerpt">{{ post.description }}</p>{% endif %}
+            <p class="blog-readmore"><a href="{{ post.url | relative_url }}">続きを読む <span aria-hidden="true">→</span></a></p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="blog-empty">
+        <p>現在、記事はありません。</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <aside class="blog-sidebar" aria-label="ブログメニュー">
+      <section class="blog-widget">
+        <h2>寿書道教室ブログ</h2>
+        <p>展覧会や教室からのお知らせを掲載します。</p>
+      </section>
+
+      {% if posts.size > 0 %}
+      <section class="blog-widget">
+        <h2>最新の記事</h2>
+        <ul class="blog-widget-list">
+          {% for post in posts limit: 5 %}
+          <li>
+            <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y/%m/%d" }}</time>
+            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+
+      {% assign categories = posts | map: "category" | compact | uniq | sort %}
+      {% if categories.size > 0 %}
+      <section class="blog-widget">
+        <h2>カテゴリー</h2>
+        <ul class="blog-widget-list blog-category-list">
+          {% for category in categories %}
+          {% assign category_posts = posts | where: "category", category %}
+          <li><span>{{ category }}</span><span class="blog-count">{{ category_posts.size }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="blog-widget">
+        <h2>アーカイブ</h2>
+        <ul class="blog-widget-list blog-archive-list">
+          {% assign archives = posts | group_by_exp: "post", "post.date | date: '%Y年%m月'" %}
+          {% for archive in archives %}
+          <li><span>{{ archive.name }}</span><span class="blog-count">{{ archive.items.size }}</span></li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </aside>
+  </div>
+</div>

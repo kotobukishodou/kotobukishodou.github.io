@@ -51,13 +51,12 @@
   // 現在のページのナビゲーションを強調
   var path = window.location.pathname;
   document.querySelectorAll(".global-nav a").forEach(function (link) {
-    var href = link.getAttribute("href") || "";
-    var normalized = href.replace(/^\.\.\//, "").replace(/^\.\//, "");
-    if (
-      (normalized === "index.html" &&
-        (path.endsWith("/") || path.endsWith("/index.html"))) ||
-      (normalized !== "index.html" && path.endsWith("/" + normalized))
-    ) {
+    var href = new URL(link.href).pathname;
+    var isCurrent =
+      href === path ||
+      (href === "/" && path === "/index.html") ||
+      (href === "/blog/" && path.indexOf("/blog/") === 0);
+    if (isCurrent) {
       link.setAttribute("aria-current", "page");
     }
   });

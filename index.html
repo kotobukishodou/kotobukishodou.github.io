@@ -1,37 +1,15 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>寿書道教室｜大阪府門真市の書道教室</title>
-  <meta name="description" content="大阪府門真市の寿書道教室。子どもから大人まで、毛筆・硬筆の稽古を行っています。">
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <p class="site-title"><a href="index.html">寿書道教室</a><span class="seal">寿</span></p>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="global-nav" aria-label="メニューを開く">
-        <span class="nav-toggle-line" aria-hidden="true"></span>
-        <span class="nav-toggle-line" aria-hidden="true"></span>
-        <span class="nav-toggle-line" aria-hidden="true"></span>
-      </button>
-      <nav class="global-nav" id="global-nav" aria-label="メインナビゲーション">
-        <ul>
-          <li><a href="index.html">トップ</a></li>
-          <li><a href="pages/instructor.html">講師紹介</a></li>
-          <li><a href="pages/schedule.html">稽古日</a></li>
-          <li><a href="pages/access.html">アクセス</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <div class="hero">
-      <p class="catch">一筆入魂</p>
-      <p class="lead">大阪府門真市で、子どもから大人まで書を学ぶ教室です。</p>
+---
+layout: default
+description: 大阪府門真市の寿書道教室。子どもから大人まで、毛筆・硬筆の稽古を行っています。
+---
+<div class="hero">
+      <h1 class="hero-title">寿書道教室</h1>
+      <p class="lead">大阪府門真市で、子どもから大人まで書道を学ぶ教室です。</p>
+      <p class="hero-schedule">稽古日：毎月第1〜第3月曜日・土曜日　14:00〜20:00</p>
+      <p class="hero-actions">
+        <a class="button button-primary" href="pages/schedule.html">稽古日を見る</a>
+        <a class="button button-secondary" href="pages/access.html">アクセス</a>
+      </p>
     </div>
 
     <section aria-labelledby="about-title">
@@ -54,8 +32,13 @@
         </article>
         <article class="card">
           <h3>稽古日</h3>
-          <p>稽古の曜日・時間と、対象クラスをご案内します。</p>
+          <p>毎月の稽古日と時間をご案内します。</p>
           <a class="more" href="pages/schedule.html">詳しく見る</a>
+        </article>
+        <article class="card">
+          <h3>ブログ</h3>
+          <p>展覧会などのお知らせを不定期に掲載します。</p>
+          <a class="more" href="blog/">詳しく見る</a>
         </article>
         <article class="card">
           <h3>アクセス</h3>
@@ -64,40 +47,20 @@
         </article>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <p class="footer-title">寿書道教室</p>
-        <p>〒571-0000<br>大阪府門真市寿町20（テストデータ）</p>
-        <p>電話：000-0000-0000（テストデータ）</p>
+    {% assign latest_posts = site.blog | sort: "date" | reverse %}
+    {% if latest_posts.size > 0 %}
+    <section aria-labelledby="blog-title">
+      <h2 class="section-title" id="blog-title">ブログ</h2>
+      <div class="blog-list">
+        {% for post in latest_posts limit: 3 %}
+        <article class="blog-list-item">
+          <p class="blog-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y年%m月%d日" }}</time></p>
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          {% if post.description %}<p>{{ post.description }}</p>{% endif %}
+        </article>
+        {% endfor %}
       </div>
-      <nav aria-label="フッターナビゲーション">
-        <p class="footer-heading">サイトマップ</p>
-        <ul class="footer-nav">
-          <li><a href="index.html">トップ</a></li>
-          <li><a href="pages/instructor.html">講師紹介</a></li>
-          <li><a href="pages/schedule.html">稽古日</a></li>
-          <li><a href="pages/access.html">アクセス</a></li>
-        </ul>
-      </nav>
-      <div>
-        <p class="footer-heading">地図</p>
-        <iframe
-          class="footer-map"
-          title="寿書道教室周辺の地図（Googleマップ）"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4051.5481876335057!2d135.59241977632595!3d34.73522798135863!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6000e1d0beee224d%3A0x6b3850c575e99e1d!2z5a-_5pu46YGT5pWZ5a6k!5e0!3m2!1sja!2sjp!4v1797079166826!5m2!1sja!2sjp"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen></iframe>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <small>&copy; <span data-current-year>2026</span> 寿書道教室. All rights reserved.</small>
-    </div>
-  </footer>
-
-  <script src="assets/js/main.js"></script>
-</body>
-</html>
+      <p><a class="more" href="{{ '/blog/' | relative_url }}">ブログ一覧を見る</a></p>
+    </section>
+    {% endif %}

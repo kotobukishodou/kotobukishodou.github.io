@@ -1,0 +1,7 @@
+---
+layout: default
+---
+<h1 class="page-title">{{ page.title }}</h1>
+{% if page.lead %}<p class="page-lead">{{ page.lead }}{% if page.test_data %} <span class="test-note">テストデータ</span>{% endif %}</p>{% endif %}
+
+{{ content }}
