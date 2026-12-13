@@ -47,6 +47,39 @@
 
 記事本文には、ヘッダー・フッターや `<html>` タグは不要です。本文のHTMLだけを書いてください。
 
+## 画像の追加
+
+画像ファイルは `assets/images/` に置きます。ファイル名は半角英数字とハイフンで付けます（例：`classroom-2026.jpg`）。
+
+WebPとJPG（またはPNG）の両方がある場合は、同じ名前で置きます。
+
+```text
+assets/images/classroom-2026.webp
+assets/images/classroom-2026.jpg
+```
+
+ページやブログ記事の本文では、画像タグを直接書きます。`srcset` と `src` のファイル名、`alt` を実際の画像に合わせて変更してください。WebPに対応したブラウザではWebP、それ以外ではJPG／PNGが表示されます。
+
+```html
+<figure class="content-image">
+  <picture>
+    <source srcset="{{ '/assets/images/classroom-2026.webp' | relative_url }}" type="image/webp">
+    <img src="{{ '/assets/images/classroom-2026.jpg' | relative_url }}" alt="稽古の様子" width="1200" height="800" loading="lazy" decoding="async">
+  </picture>
+  <figcaption>稽古の様子</figcaption>
+</figure>
+```
+
+- PNGを使う場合は、`src` の拡張子を `.png` にします。
+- JPG／PNGだけ、またはWebPだけの場合は、使わない側のタグを消します。WebPだけの場合は `<source>` を消し、`<img src="...webp">` にします。
+- `alt` には画像の内容を表す代替テキストを書きます。
+- `width` / `height` は画像の実際のピクセル数です。省略もできますが、指定すると表示時のずれを防げます。
+- `figcaption` は省略できます。
+- 小さく表示する場合は、`class="content-image content-image--small"`（最大480px）または `class="content-image content-image--medium"`（最大720px）にします。
+- ページ上部で最初に見せる画像だけ、`loading="lazy"` を `loading="eager"` にします。
+
+ブログ記事用テンプレート `templates/blog-post.html` にも、コメントアウトした画像タグの見本を入れています。
+
 ## 稽古日の更新
 
 毎月 `_data/schedule.yml` の `month` と `dates` だけを書き換えます。稽古は毎月第1～第3月曜日・土曜日の14:00〜20:00です。
