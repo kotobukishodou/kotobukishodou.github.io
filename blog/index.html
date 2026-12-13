@@ -29,11 +29,11 @@ permalink: /blog/
             </p>
             <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
             {% if post.description %}<p class="blog-excerpt">{{ post.description }}</p>{% endif %}
-            <p class="blog-readmore"><a href="{{ post.url | relative_url }}">続きを読む <span aria-hidden="true">→</span></a></p>
           </div>
         </article>
         {% endfor %}
       </div>
+      <nav class="blog-pagination" data-blog-pagination aria-label="ブログのページ切り替え" hidden></nav>
       {% else %}
       <div class="blog-empty">
         <p>現在、記事はありません。</p>
@@ -42,11 +42,6 @@ permalink: /blog/
     </section>
 
     <aside class="blog-sidebar" aria-label="ブログメニュー">
-      <section class="blog-widget">
-        <h2>寿書道教室ブログ</h2>
-        <p>展覧会や教室からのお知らせを掲載します。</p>
-      </section>
-
       {% if posts.size > 0 %}
       <section class="blog-widget">
         <h2>最新の記事</h2>

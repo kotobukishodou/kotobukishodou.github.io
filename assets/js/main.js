@@ -60,4 +60,70 @@
       link.setAttribute("aria-current", "page");
     }
   });
+  // ブログ一覧のページ分け（5件ごと）
+  var pagination = document.querySelector("[data-blog-pagination]");
+  var blogCards = document.querySelectorAll(".blog-list .blog-card");
+  if (pagination && blogCards.length > 5) {
+    var postsPerPage = 5;
+    var totalPages = Math.ceil(blogCards.length / postsPerPage);
+    var currentPage = parseInt(
+      new URLSearchParams(window.location.search).get("page"),
+      10
+    );
+    if (isNaN(currentPage) || currentPage < 1) currentPage = 1;
+    if (currentPage > totalPages) currentPage = totalPages;
+
+    var showPage = function (page, updateUrl) {
+      currentPage = page;
+      blogCards.forEach(function (card, index) {
+        var start = (page - 1) * postsPerPage;
+        card.hidden = index < start || index >= start + postsPerPage;
+      });
+
+      pagination.innerHTML = "";
+      var addButton = function (label, targetPage, disabled, isCurrent) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.disabled = disabled;
+        if (isCurrent) button.setAttribute("aria-current", "page");
+        button.addEventListener("click", function () {
+          showPage(targetPage, true);
+          document
+            .querySelector(".blog-list")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        pagination.appendChild(button);
+      };
+
+      addButton("前へ", page - 1, page === 1, false);
+      for (var i = 1; i <= totalPages; i++) {
+        addButton(String(i), i, false, i === page);
+      }
+      addButton("次へ", page + 1, page === totalPages, false);
+      pagination.hidden = false;
+
+      if (updateUrl) {
+        var url = new URL(window.location.href);
+        if (page === 1) {
+          url.searchParams.delete("page");
+        } else {
+          url.searchParams.set("page", String(page));
+        }
+        window.history.pushState(null, "", url);
+      }
+    };
+
+    showPage(currentPage, false);
+    window.addEventListener("popstate", function () {
+      var page = parseInt(
+        new URLSearchParams(window.location.search).get("page"),
+        10
+      );
+      if (isNaN(page) || page < 1) page = 1;
+      if (page > totalPages) page = totalPages;
+      showPage(page, false);
+    });
+  }
+
 })();
