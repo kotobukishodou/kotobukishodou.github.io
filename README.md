@@ -18,8 +18,7 @@
 │   └── schedule.yml        # 毎月の稽古日（ここだけ書き換える）
 ├── _includes/
 │   ├── header.html         # 共通ヘッダー
-│   ├── footer.html         # 共通フッター
-│   └── image.html          # 画像表示（WebP＋JPG/PNG）
+│   └── footer.html         # 共通フッター
 ├── _layouts/
 │   ├── default.html        # 共通レイアウト
 │   ├── page.html           # 通常ページ用レイアウト
@@ -59,21 +58,27 @@ assets/images/classroom-2026.webp
 assets/images/classroom-2026.jpg
 ```
 
-ページやブログ記事の本文では、次のように書きます。WebPに対応したブラウザではWebP、それ以外ではJPG／PNGが表示されます。
+ページやブログ記事の本文では、画像タグを直接書きます。`srcset` と `src` のファイル名、`alt` を実際の画像に合わせて変更してください。WebPに対応したブラウザではWebP、それ以外ではJPG／PNGが表示されます。
 
-```liquid
-{% include image.html src="/assets/images/classroom-2026.jpg" webp="/assets/images/classroom-2026.webp" alt="稽古の様子" caption="稽古の様子" width="1200" height="800" %}
+```html
+<figure class="content-image">
+  <picture>
+    <source srcset="{{ '/assets/images/classroom-2026.webp' | relative_url }}" type="image/webp">
+    <img src="{{ '/assets/images/classroom-2026.jpg' | relative_url }}" alt="稽古の様子" width="1200" height="800" loading="lazy" decoding="async">
+  </picture>
+  <figcaption>稽古の様子</figcaption>
+</figure>
 ```
 
-- `src`：JPGまたはPNGのパス（必須）
-- `webp`：WebPのパス（省略可。省略すると `src` の画像だけを表示）
-- `alt`：画像の内容を表す代替テキスト（必須）
-- `caption`：画像の下に出す説明（省略可）
-- `width` / `height`：画像の実際のピクセル数（省略可。指定すると表示時のずれを防げます）
-- `class`：`content-image--small`（最大480px）または `content-image--medium`（最大720px）で小さく表示できます（省略可）
-- `loading`：通常は遅延読み込みです。ページ上部で最初に見せる画像だけ `loading="eager"` を指定します（省略可）
+- PNGを使う場合は、`src` の拡張子を `.png` にします。
+- JPG／PNGだけ、またはWebPだけの場合は、使わない側のタグを消します。WebPだけの場合は `<source>` を消し、`<img src="...webp">` にします。
+- `alt` には画像の内容を表す代替テキストを書きます。
+- `width` / `height` は画像の実際のピクセル数です。省略もできますが、指定すると表示時のずれを防げます。
+- `figcaption` は省略できます。
+- 小さく表示する場合は、`class="content-image content-image--small"`（最大480px）または `class="content-image content-image--medium"`（最大720px）にします。
+- ページ上部で最初に見せる画像だけ、`loading="lazy"` を `loading="eager"` にします。
 
-JPG／PNGだけ、またはWebPだけの画像も、`webp` を省略して同じ書き方で表示できます。
+ブログ記事用テンプレート `templates/blog-post.html` にも、コメントアウトした画像タグの見本を入れています。
 
 ## 稽古日の更新
 
