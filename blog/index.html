@@ -29,7 +29,6 @@ permalink: /blog/
             </p>
             <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
             {% if post.description %}<p class="blog-excerpt">{{ post.description }}</p>{% endif %}
-            <p class="blog-readmore"><a href="{{ post.url | relative_url }}">続きを読む <span aria-hidden="true">→</span></a></p>
           </div>
         </article>
         {% endfor %}

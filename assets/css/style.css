@@ -358,6 +358,7 @@ a.more:hover { text-decoration: underline; }
 }
 .blog-list { display: grid; gap: 20px; }
 .blog-card {
+  position: relative;
   display: grid;
   grid-template-columns: 92px minmax(0, 1fr);
   border: 1px solid var(--border);
@@ -402,16 +403,27 @@ a.more:hover { text-decoration: underline; }
   line-height: 1.5;
 }
 .blog-card h2 a { text-decoration: none; }
-.blog-card h2 a:hover { color: var(--accent-dark); text-decoration: underline; }
+.blog-card h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.blog-card:hover {
+  border-color: var(--accent);
+  background: #fffafa;
+}
+.blog-card:hover h2 a { color: var(--accent-dark); }
+.blog-card:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.blog-card h2 a:focus-visible { outline: none; }
 .blog-excerpt { margin: 0; color: var(--muted); }
-.blog-readmore { margin: 14px 0 0; }
-.blog-readmore a,
 .blog-back a {
   color: var(--accent-dark);
   font-weight: 700;
   text-decoration: none;
 }
-.blog-readmore a:hover,
 .blog-back a:hover { text-decoration: underline; }
 .blog-empty {
   padding: 48px 20px;
