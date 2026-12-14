@@ -562,6 +562,39 @@ a.more:hover { text-decoration: underline; }
   background: #ffffff;
 }
 
+.line-friend {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.line-friend-button {
+  display: inline-block;
+  padding: 0.65rem 1.4rem;
+  border-radius: 6px;
+  background: #06c755;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.line-friend-button:hover,
+.line-friend-button:focus-visible {
+  background: #05a648;
+}
+
+.line-friend-qr {
+  width: 180px;
+  height: 180px;
+}
+
+@media (max-width: 640px) {
+  .line-friend {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 /* フッター */
 .site-footer {
   background: var(--soft);
