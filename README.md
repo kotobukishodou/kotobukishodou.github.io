@@ -83,7 +83,7 @@ assets/images/classroom-2026.jpg
 
 ## お問い合わせフォーム
 
-Googleフォームを作成したら、送信メニューの埋め込み用HTMLにある `src` のURLを、`_config.yml` の `google_form_embed_url` に設定します。未設定の間は、お問い合わせページに「準備中」と表示されます。
+Googleフォームの埋め込みURLは、`pages/contact.html` に直接記載しています。フォームを変更する場合は、送信メニューの埋め込み用HTMLにある `src` のURLへ差し替えてください。
 
 ## 稽古日の更新
 
