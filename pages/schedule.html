@@ -6,33 +6,33 @@ lead: 稽古は、毎月第1～第3月曜日・土曜日の14:00〜20:00です�
 ---
 {% assign has_schedule = false %}
 {% for month in site.data.schedule.months %}
-  {% if month.dates and month.dates.size > 0 %}
-    {% assign has_schedule = true %}
+{% if month.dates and month.dates.size > 0 %}
+{% assign has_schedule = true %}
 <section aria-labelledby="schedule-title-{{ forloop.index }}">
   <h2 class="section-title" id="schedule-title-{{ forloop.index }}">{{ month.month }}の稽古日</h2>
   <div class="table-wrap" tabindex="0" aria-label="{{ month.month }}の稽古日表">
-  <table class="schedule-table">
-    <thead>
-      <tr>
-        <th scope="col">日付</th>
-        <th scope="col">時間</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for date in month.dates %}
-      <tr>
-        <th scope="row">{{ date }}</th>
-        <td>{{ site.data.schedule.time }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th scope="col">日付</th>
+          <th scope="col">時間</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for date in month.dates %}
+        <tr>
+          <th scope="row">{{ date }}</th>
+          <td>{{ site.data.schedule.time }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
 </section>
-  {% endif %}
+{% endif %}
 {% endfor %}
 {% if has_schedule %}
-<p>※ 祝日や行事の都合により、稽古日を変更する場合があります。</p>
+<p>※ 祝日や行事の都合により、稽古日を変更する場合があります。<br>　最新の情報をこのページかLINEでご確認ください。</p>
 {% else %}
 <section aria-labelledby="schedule-title">
   <h2 class="section-title" id="schedule-title">稽古日</h2>
