@@ -24,13 +24,20 @@ redirect_from:
         </tr>
       </thead>
       <tbody>
-        {% for day in month.dates %}
+        {% for date in month.dates %}
+        {% if date.day %}
+        {% assign day = date.day %}
+        {% assign lesson_time = date.time | default: site.data.schedule.time %}
+        {% else %}
+        {% assign day = date %}
+        {% assign lesson_time = site.data.schedule.time %}
+        {% endif %}
         {% capture lesson_date %}{{ year.year }}-{{ month.month }}-{{ day }}{% endcapture %}
         {% assign weekday_index = lesson_date | date: "%w" | plus: 0 %}
         {% assign weekday = "日月火水木金土" | slice: weekday_index, 1 %}
         <tr>
           <th scope="row">{{ day }}日（{{ weekday }}）</th>
-          <td>{{ site.data.schedule.time }}</td>
+          <td>{{ lesson_time }}</td>
         </tr>
         {% endfor %}
       </tbody>
