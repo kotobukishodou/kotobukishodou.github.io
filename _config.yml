@@ -20,7 +20,6 @@ exclude:
     - README.md
     - delete-gone-branches.bat
     - templates
-    - assets/images/ogp/ogp.xcf
 
 # _blogフォルダのHTMLをブログ記事として自動でページ化する
 collections:
