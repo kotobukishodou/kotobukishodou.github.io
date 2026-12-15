@@ -33,6 +33,7 @@
 │   ├── js/
 │   │   └── main.js         # 共通スクリプト
 │   └── images/             # 画像（favicon.svg含む）
+│       └── ogp/            # OGP画像（ogp.png／編集用ogp.xcf）
 ├── Gemfile                 # Jekyll（github-pages）の依存関係
 ├── _config.yml             # Jekyll設定
 └── .gitignore              # 生成物（_site等）の除外設定
@@ -60,6 +61,24 @@
 4. コミットしてマージすると、Jekyllが記事ページを自動生成し、ブログ一覧とトップページにも自動で表示されます。
 
 記事本文には、ヘッダー・フッターや `<html>` タグは不要です。本文のHTMLだけを書いてください。
+
+## OGP画像
+
+OGP画像は `assets/images/ogp/` に置きます。すべて1200×630で、編集用のGIMPファイル（同名の `.xcf`）も同じフォルダーに置きます。
+
+- トップ：`ogp.png`
+- 講師紹介：`instructor.png`
+- 稽古日：`schedule.png`
+- ブログ：`blog.png`
+- アクセス：`access.png`
+- お問い合わせ：`contact.png`
+- プライバシーポリシー：`privacy.png`
+
+ページごとに別のOGP画像を使う場合は、画像を同じフォルダーへ置き、Front Matterに次のように書きます。
+
+```yaml
+ogp_image: /assets/images/ogp/記事名.png
+```
 
 ## 画像の追加
 
