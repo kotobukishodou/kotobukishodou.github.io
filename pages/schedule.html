@@ -5,12 +5,13 @@ description: 寿書道教室の稽古日・時間のご案内。
 lead: 稽古は、毎月第1～第3月曜日・土曜日の14:00〜20:00です。
 ---
 {% assign has_schedule = false %}
-{% for month in site.data.schedule.months %}
+{% for year in site.data.schedule.years %}
+{% for month in year.months %}
 {% if month.dates and month.dates.size > 0 %}
 {% assign has_schedule = true %}
-<section aria-labelledby="schedule-title-{{ forloop.index }}">
-  <h2 class="section-title" id="schedule-title-{{ forloop.index }}">{{ month.month }}の稽古日</h2>
-  <div class="table-wrap" tabindex="0" aria-label="{{ month.month }}の稽古日表">
+<section aria-labelledby="schedule-title-{{ year.year }}-{{ month.month }}">
+  <h2 class="section-title" id="schedule-title-{{ year.year }}-{{ month.month }}">{{ year.year }}年{{ month.month }}月の稽古日</h2>
+  <div class="table-wrap" tabindex="0" aria-label="{{ year.year }}年{{ month.month }}月の稽古日表">
     <table class="schedule-table">
       <thead>
         <tr>
@@ -19,9 +20,12 @@ lead: 稽古は、毎月第1～第3月曜日・土曜日の14:00〜20:00です�
         </tr>
       </thead>
       <tbody>
-        {% for date in month.dates %}
+        {% for day in month.dates %}
+        {% capture lesson_date %}{{ year.year }}-{{ month.month }}-{{ day }}{% endcapture %}
+        {% assign weekday_index = lesson_date | date: "%w" | plus: 0 %}
+        {% assign weekday = "日月火水木金土" | slice: weekday_index, 1 %}
         <tr>
-          <th scope="row">{{ date }}</th>
+          <th scope="row">{{ day }}日（{{ weekday }}）</th>
           <td>{{ site.data.schedule.time }}</td>
         </tr>
         {% endfor %}
@@ -30,6 +34,7 @@ lead: 稽古は、毎月第1～第3月曜日・土曜日の14:00〜20:00です�
   </div>
 </section>
 {% endif %}
+{% endfor %}
 {% endfor %}
 {% if has_schedule %}
 <p>※ 祝日や行事の都合により、稽古日を変更する場合があります。<br>　最新の情報をこのページかLINEでご確認ください。</p>
