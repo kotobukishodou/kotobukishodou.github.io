@@ -39,6 +39,17 @@
 
 ヘッダーとフッターは `_includes/header.html` と `_includes/footer.html` を全ページで使い回します。
 
+公開URLは `.html` で終わらない形式です。
+
+- トップ：`/`
+- 講師紹介：`/instructor/`
+- 稽古日：`/schedule/`
+- ブログ：`/blog/`（記事は `/blog/記事名/`）
+- アクセス：`/access/`
+- お問い合わせ：`/contact/`
+
+旧URL（`/pages/schedule.html` など）へアクセスした場合は、新しいURLへリダイレクトします。
+
 ## ブログ記事の追加
 
 1. `templates/blog-post.html` を `_blog/` フォルダへコピーします。
