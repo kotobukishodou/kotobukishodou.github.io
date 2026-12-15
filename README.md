@@ -11,7 +11,8 @@
 │   ├── instructor.html     # 講師紹介
 │   ├── schedule.html       # 稽古日
 │   ├── access.html         # アクセス（Googleマップ）
-│   └── contact.html        # お問い合わせ
+│   ├── contact.html        # お問い合わせ
+│   └── privacy.html        # プライバシーポリシー
 ├── blog/
 │   └── index.html          # ブログ一覧（記事は自動で並ぶ）
 ├── _blog/                  # ブログ記事のHTMLを入れるフォルダ
@@ -47,6 +48,7 @@
 - ブログ：`/blog/`（記事は `/blog/記事名/`）
 - アクセス：`/access/`
 - お問い合わせ：`/contact/`
+- プライバシーポリシー：`/privacy/`
 
 旧URL（`/pages/schedule.html` など）へアクセスした場合は、新しいURLへリダイレクトします。
 
