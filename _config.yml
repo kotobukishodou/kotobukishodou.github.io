@@ -5,6 +5,9 @@ url: "https://kotobukishodou.github.io"
 baseurl: ""
 timezone: Asia/Tokyo
 future: true
+permalink: pretty
+plugins:
+    - jekyll-redirect-from
 # github-pagesのデフォルトテーマ（minima）が自前のCSSと競合するためテーマを使わない
 theme: null
 
