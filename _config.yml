@@ -4,6 +4,8 @@ lang: ja
 url: "https://kotobukishodou.github.io"
 baseurl: ""
 timezone: Asia/Tokyo
+# お問い合わせフォームの送信先（GASウェブアプリの /exec URL）
+contact_form_endpoint: ""
 future: true
 permalink: pretty
 plugins:

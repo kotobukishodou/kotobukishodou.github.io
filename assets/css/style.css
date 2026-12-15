@@ -554,12 +554,79 @@ a.more:hover { text-decoration: underline; }
 }
 
 .contact-form {
-  display: block;
+  display: grid;
+  gap: 22px;
+  max-width: 720px;
+}
+.contact-field {
+  display: grid;
+  gap: 6px;
+}
+.contact-field label {
+  font-weight: 700;
+}
+.contact-required {
+  margin-left: 6px;
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
   width: 100%;
-  height: 900px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  padding: 10px 12px;
+  border: 1px solid #bbbbbb;
+  border-radius: 4px;
   background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  line-height: 1.6;
+}
+.contact-field textarea {
+  resize: vertical;
+}
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  border-color: var(--accent);
+  outline: 3px solid rgba(176, 58, 46, 0.18);
+  outline-offset: 0;
+}
+.contact-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.contact-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.contact-status {
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--soft);
+}
+.contact-status.is-success {
+  border-color: #7fb069;
+  background: #f1f8ed;
+}
+.contact-status.is-error {
+  border-color: var(--accent);
+  background: #fdf2f1;
+}
+.contact-submit {
+  justify-self: start;
+  cursor: pointer;
+  font: inherit;
+}
+.contact-submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 .line-friend {

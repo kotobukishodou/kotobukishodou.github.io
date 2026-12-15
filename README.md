@@ -11,7 +11,7 @@
 │   ├── instructor.html     # 講師紹介
 │   ├── schedule.html       # 稽古日
 │   ├── access.html         # アクセス（Googleマップ）
-│   └── contact.html        # お問い合わせ（Googleフォーム）
+│   └── contact.html        # お問い合わせ
 ├── blog/
 │   └── index.html          # ブログ一覧（記事は自動で並ぶ）
 ├── _blog/                  # ブログ記事のHTMLを入れるフォルダ
@@ -94,7 +94,9 @@ assets/images/classroom-2026.jpg
 
 ## お問い合わせフォーム
 
-Googleフォームの埋め込みURLは、`pages/contact.html` に直接記載しています。フォームを変更する場合は、送信メニューの埋め込み用HTMLにある `src` のURLへ差し替えてください。
+お問い合わせページのフォームは、GASウェブアプリへ送信し、スプレッドシートへの保存とAdmin専用LINEへの通知を行います。GAS側のコードと設定手順は、別リポジトリ `kotobukishodou/GAS` の `contact-form/` にあります。
+
+GASをデプロイしたら、末尾が `/exec` のウェブアプリURLを `_config.yml` の `contact_form_endpoint` へ設定してください。未設定の間は、フォームを送信できません。
 
 ## 稽古日の更新
 
