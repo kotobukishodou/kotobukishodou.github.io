@@ -8,24 +8,23 @@ future: true
 # github-pagesのデフォルトテーマ（minima）が自前のCSSと競合するためテーマを使わない
 theme: null
 
-
 exclude:
-  - Gemfile
-  - Gemfile.lock
-  - vendor
-  - README.md
-  - delete-gone-branches.bat
-  - templates
+    - Gemfile
+    - Gemfile.lock
+    - vendor
+    - README.md
+    - delete-gone-branches.bat
+    - templates
 
 # _blogフォルダのHTMLをブログ記事として自動でページ化する
 collections:
-  blog:
-    output: true
-    permalink: /blog/:name/
+    blog:
+        output: true
+        permalink: /blog/:name/
 
 defaults:
-  - scope:
-      path: ""
-      type: blog
-    values:
-      layout: post
+    - scope:
+          path: ""
+          type: blog
+      values:
+          layout: post
