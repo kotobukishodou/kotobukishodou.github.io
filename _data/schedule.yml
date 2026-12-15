@@ -6,23 +6,25 @@
 # 年が替わる月は、その年の months の下に追加します。新しい年は years の下に追加します。
 time: "14:00〜20:00"
 years:
-  - year: 2026
-    months:
-      - month: 12
-        dates:
-          - 5
-          - 7
-          - 12
-          - 14
-          - 19
-          - 21
-  - year: 2027
-    months:
-      - month: 1
-        dates:
-          - 2
-          - 7
-          - 9
-          - 16
-      - month: 2
-        dates: []
+    - year: 2026
+      months:
+          - month: 12
+            dates:
+                - 5
+                - 7
+                - 12
+                - 14
+                - 19
+                - 21
+    - year: 2027
+      months:
+          - month: 1
+            dates:
+                - 2
+                - 4
+                - 9
+                - 11
+                - 16
+                - 18
+          - month: 2
+            dates: []
