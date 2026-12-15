@@ -64,7 +64,15 @@
 
 ## OGP画像
 
-OGP画像は `assets/images/ogp/` に置きます。既定の画像は `ogp.png`（1200×630）で、編集用のGIMPファイルは `ogp.xcf` です。XCFはサイトへ公開されません。
+OGP画像は `assets/images/ogp/` に置きます。すべて1200×630で、編集用のGIMPファイル（同名の `.xcf`）も同じフォルダーに置きます。
+
+- トップ：`ogp.png`
+- 講師紹介：`instructor.png`
+- 稽古日：`schedule.png`
+- ブログ：`blog.png`
+- アクセス：`access.png`
+- お問い合わせ：`contact.png`
+- プライバシーポリシー：`privacy.png`
 
 ページごとに別のOGP画像を使う場合は、画像を同じフォルダーへ置き、Front Matterに次のように書きます。
 
