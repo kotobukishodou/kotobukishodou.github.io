@@ -59,7 +59,7 @@
 
         form.reset();
         startedAt = Date.now();
-        showStatus('送信しました。ありがとうございます。返信までお時間をいただく場合があります。', true);
+        showStatus('送信しました。ありがとうございます。返信までお時間をいただく場合があります。返信メールが迷惑メールフォルダに入る場合がありますので、そちらもご確認ください。', true);
       })
       .catch(function (error) {
         showStatus(
