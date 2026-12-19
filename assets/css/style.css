@@ -610,6 +610,7 @@ a.more:hover { text-decoration: underline; }
   border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--soft);
+  white-space: pre-line;
 }
 .contact-status.is-success {
   border-color: #7fb069;
