@@ -629,6 +629,66 @@ a.more:hover { text-decoration: underline; }
   cursor: wait;
   opacity: 0.65;
 }
+.contact-field[hidden] {
+  display: none;
+}
+.trial-apply-methods {
+  display: flex;
+  gap: 12px;
+  margin: 0 0 32px;
+}
+.trial-apply-method {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  background: var(--soft);
+  text-align: center;
+}
+.trial-apply-method-title {
+  margin: 0;
+  font-weight: 700;
+}
+.trial-apply-method-body {
+  margin: 2px 0 0;
+}
+.trial-apply-method-body a {
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+.trial-apply-method-form {
+  padding: 20px 24px;
+  text-align: left;
+}
+.trial-apply-method-form .trial-apply-method-title {
+  margin-bottom: 12px;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .trial-apply-methods {
+    flex-direction: column;
+  }
+}
+.trial-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.trial-fieldset legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 700;
+}
+.contact-field label.contact-radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+.contact-field input[type="radio"],
+.contact-field input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
 
 .line-friend {
   display: flex;

@@ -11,6 +11,7 @@
 │   ├── instructor.html     # 講師紹介
 │   ├── schedule.html       # 稽古日
 │   ├── access.html         # アクセス（Googleマップ）
+│   ├── trial.html          # 体験・見学（申し込みフォーム）
 │   ├── contact.html        # お問い合わせ
 │   └── privacy.html        # プライバシーポリシー
 ├── blog/
@@ -48,6 +49,7 @@
 - 稽古日：`/schedule/`
 - ブログ：`/blog/`（記事は `/blog/記事名/`）
 - アクセス：`/access/`
+- 体験・見学：`/trial/`
 - お問い合わせ：`/contact/`
 - プライバシーポリシー：`/privacy/`
 
@@ -118,6 +120,14 @@ assets/images/classroom-2026.jpg
 お問い合わせページのフォームは、GASウェブアプリへ送信し、スプレッドシートへの保存とAdmin専用LINEへの通知を行います。GAS側のコードと設定手順は、別リポジトリ `kotobukishodou/GAS` の `contact-form/` にあります。
 
 GASをデプロイしたら、末尾が `/exec` のウェブアプリURLを `_config.yml` の `contact_form_endpoint` へ設定してください。未設定の間は、フォームを送信できません。
+
+## 体験・見学フォーム
+
+体験・見学ページのフォームは、体験申し込み専用のGASウェブアプリ（trial-form）へ送信します。項目は名前、高校生以上か未満か、電話番号、希望日です。希望日はチェックボックスの選択式で複数選べます。選択肢は `_data/schedule.yml` の今日以降の稽古日から自動で作り、「折り返し電話で決める（希望日を選ばない）」も選べます（希望日と同時には選べません）。
+
+送信データ（JSON）は `name`、`ageGroup`、`phone`、`dateMethod`、`preferredDates`（`YYYY-MM-DD` の配列、折り返し電話で決める場合は空の配列）、`note`（備考、任意、最大1,000文字）、`website`（ハニーポット）、`startedAt` です。
+
+GASをデプロイしたら、末尾が `/exec` のウェブアプリURLを `_config.yml` の `trial_form_endpoint` へ設定してください。未設定の間は、フォームを送信できません。
 
 ## 稽古日の更新
 
