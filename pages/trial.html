@@ -11,10 +11,10 @@ redirect_from:
 
 <section aria-labelledby="trial-guide-title">
   <h2 class="section-title" id="trial-guide-title">希望日の決め方</h2>
-  <p>希望日は、下のフォームの「希望日」からお選びください。次のどちらかをお選びいただけます。</p>
+  <p>希望日は、下のフォームの「希望日」からお選びください。稽古日は複数選べます。</p>
   <ul>
-    <li>稽古日から選ぶ：<a href="{{ '/schedule/' | relative_url }}">稽古日</a>の中から、ご希望の日をお選びください。</li>
-    <li>折り返し電話で決める：お申し込みのあと、教室からお電話します。お電話で相談しながら日を決めます。</li>
+    <li>稽古日から選ぶ：<a href="{{ '/schedule/' | relative_url }}">稽古日</a>の中から、ご希望の日をすべてお選びください（複数選択できます）。</li>
+    <li>折り返し電話で決める：希望日を選ばず、お申し込みのあとのお電話で相談しながら日を決めることもできます。</li>
   </ul>
   <p>お申し込みいただいた希望日が、そのまま体験・見学の日になるとは限りません。教室の都合により、別の日をお願いする場合があります。日程は、折り返しのお電話で決まった内容が正式なものとなります。</p>
 </section>
@@ -48,31 +48,28 @@ redirect_from:
       <input id="trial-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9\-]+" title="数字とハイフンで入力してください" required>
       <p class="contact-note">日程のご連絡のため、教室から折り返しお電話します。</p>
     </div>
-    <div class="contact-field">
-      <label for="trial-date">希望日 <span class="contact-required">必須</span></label>
-      <select id="trial-date" name="preferredDate" required>
-        <option value="">選択してください</option>
-        {% for year in site.data.schedule.years %}
-        {% for month in year.months %}
-        {% for date in month.dates %}
-        {% if date.day %}{% assign day = date.day %}{% assign lesson_time = date.time | default: site.data.schedule.time %}{% else %}{% assign day = date %}{% assign lesson_time = site.data.schedule.time %}{% endif %}
-        {% capture raw_date %}{{ year.year }}-{{ month.month }}-{{ day }}{% endcapture %}
-        {% assign lesson_date = raw_date | date: "%Y-%m-%d" %}
-        {% if lesson_date >= today %}
-        {% assign weekday_index = lesson_date | date: "%w" | plus: 0 %}
-        {% assign weekday = "日月火水木金土" | slice: weekday_index, 1 %}
-        <option value="{{ lesson_date }}">{{ year.year }}年{{ month.month }}月{{ day }}日（{{ weekday }}） {{ lesson_time }}</option>
-        {% endif %}
-        {% endfor %}
-        {% endfor %}
-        {% endfor %}
-        <option value="__callback__">折り返し電話で決める</option>
-      </select>
+    <fieldset class="contact-field trial-fieldset">
+      <legend>希望日（複数選択できます） <span class="contact-required">必須</span></legend>
+      {% for year in site.data.schedule.years %}
+      {% for month in year.months %}
+      {% for date in month.dates %}
+      {% if date.day %}{% assign day = date.day %}{% assign lesson_time = date.time | default: site.data.schedule.time %}{% else %}{% assign day = date %}{% assign lesson_time = site.data.schedule.time %}{% endif %}
+      {% capture raw_date %}{{ year.year }}-{{ month.month }}-{{ day }}{% endcapture %}
+      {% assign lesson_date = raw_date | date: "%Y-%m-%d" %}
+      {% if lesson_date >= today %}
+      {% assign weekday_index = lesson_date | date: "%w" | plus: 0 %}
+      {% assign weekday = "日月火水木金土" | slice: weekday_index, 1 %}
+      <label class="contact-radio"><input type="checkbox" name="preferredDates" value="{{ lesson_date }}"> {{ year.year }}年{{ month.month }}月{{ day }}日（{{ weekday }}） {{ lesson_time }}</label>
+      {% endif %}
+      {% endfor %}
+      {% endfor %}
+      {% endfor %}
+      <label class="contact-radio"><input type="checkbox" id="trial-callback" name="decideByPhone" value="折り返し電話で決める"> 折り返し電話で決める（希望日を選ばない）</label>
       {% if future_count == 0 %}
       <p class="contact-note">現在、選択できる稽古日がありません。「折り返し電話で決める」をお選びください。</p>
       {% endif %}
       <p class="contact-note">希望日がそのまま体験・見学の日になるとは限りません。日程は折り返しのお電話で決まります。</p>
-    </div>
+    </fieldset>
     <div class="contact-honeypot" aria-hidden="true">
       <label for="trial-website">ウェブサイト</label>
       <input id="trial-website" name="website" type="text" tabindex="-1" autocomplete="off">

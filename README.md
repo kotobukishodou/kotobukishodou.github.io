@@ -123,9 +123,9 @@ GASをデプロイしたら、末尾が `/exec` のウェブアプリURLを `_co
 
 ## 体験・見学フォーム
 
-体験・見学ページのフォームは、体験申し込み専用のGASウェブアプリ（trial-form）へ送信します。項目は名前、高校生以上か未満か、電話番号、希望日です。希望日は選択式で、選択肢は `_data/schedule.yml` の今日以降の稽古日から自動で作り、最後に「折り返し電話で決める」も入ります。
+体験・見学ページのフォームは、体験申し込み専用のGASウェブアプリ（trial-form）へ送信します。項目は名前、高校生以上か未満か、電話番号、希望日です。希望日はチェックボックスの選択式で複数選べます。選択肢は `_data/schedule.yml` の今日以降の稽古日から自動で作り、「折り返し電話で決める（希望日を選ばない）」も選べます（希望日と同時には選べません）。
 
-送信データ（JSON）は `name`、`ageGroup`、`phone`、`dateMethod`、`preferredDate`（`YYYY-MM-DD`、折り返し電話で決める場合は空）、`website`（ハニーポット）、`startedAt` です。
+送信データ（JSON）は `name`、`ageGroup`、`phone`、`dateMethod`、`preferredDates`（`YYYY-MM-DD` の配列、折り返し電話で決める場合は空の配列）、`website`（ハニーポット）、`startedAt` です。
 
 GASをデプロイしたら、末尾が `/exec` のウェブアプリURLを `_config.yml` の `trial_form_endpoint` へ設定してください。未設定の間は、フォームを送信できません。
 

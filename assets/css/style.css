@@ -648,7 +648,8 @@ a.more:hover { text-decoration: underline; }
   gap: 8px;
   font-weight: 400;
 }
-.contact-field input[type="radio"] {
+.contact-field input[type="radio"],
+.contact-field input[type="checkbox"] {
   width: auto;
   margin: 0;
 }
