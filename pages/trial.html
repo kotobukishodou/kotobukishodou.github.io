@@ -60,12 +60,6 @@ redirect_from:
     </div>
   </div>
 
-  <div class="trial-apply-methods">
-    <div class="trial-apply-method">
-      <p class="trial-apply-method-title">フォームから申し込む</p>
-    </div>
-  </div>
-
   {% assign today = site.time | date: "%Y-%m-%d" %}
   {% assign future_count = 0 %}
   {% for year in site.data.schedule.years %}
@@ -78,6 +72,9 @@ redirect_from:
   {% endfor %}
   {% endfor %}
   {% endfor %}
+  <div class="trial-apply-methods">
+    <div class="trial-apply-method trial-apply-method-form">
+      <p class="trial-apply-method-title">フォームから申し込む</p>
   <form class="contact-form" id="trial-form" data-endpoint="{{ site.trial_form_endpoint }}" method="post">
     <div class="contact-field">
       <label for="trial-name">お名前<span class="contact-required">必須</span></label>
@@ -131,6 +128,8 @@ redirect_from:
   <noscript>
     <p>フォームの送信にはJavaScriptが必要です。JavaScriptを有効にしてください。</p>
   </noscript>
+    </div>
+  </div>
 </section>
 
 <section aria-labelledby="trial-notes-title">

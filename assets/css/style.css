@@ -655,6 +655,14 @@ a.more:hover { text-decoration: underline; }
   color: var(--accent-dark);
   font-weight: 700;
 }
+.trial-apply-method-form {
+  padding: 20px 24px;
+  text-align: left;
+}
+.trial-apply-method-form .trial-apply-method-title {
+  margin-bottom: 12px;
+  text-align: center;
+}
 @media (max-width: 640px) {
   .trial-apply-methods {
     flex-direction: column;
