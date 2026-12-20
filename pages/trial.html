@@ -11,7 +11,7 @@ redirect_from:
 
 <section aria-labelledby="trial-guide-title">
   <h2 class="section-title" id="trial-guide-title">希望日の決め方</h2>
-  <p>希望日は、次のどちらかの方法でお受けします。</p>
+  <p>希望日は、下のフォームの「希望日」からお選びください。次のどちらかをお選びいただけます。</p>
   <ul>
     <li>稽古日から選ぶ：<a href="{{ '/schedule/' | relative_url }}">稽古日</a>の中から、ご希望の日をお選びください。</li>
     <li>折り返し電話で決める：お申し込みのあと、教室からお電話します。お電話で相談しながら日を決めます。</li>
@@ -48,14 +48,9 @@ redirect_from:
       <input id="trial-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9\-]+" title="数字とハイフンで入力してください" required>
       <p class="contact-note">日程のご連絡のため、教室から折り返しお電話します。</p>
     </div>
-    <fieldset class="contact-field trial-fieldset">
-      <legend>希望日の決め方 <span class="contact-required">必須</span></legend>
-      <label class="contact-radio"><input type="radio" name="dateMethod" value="稽古日から選ぶ" required{% if future_count == 0 %} disabled{% endif %}> 稽古日から選ぶ</label>
-      <label class="contact-radio"><input type="radio" name="dateMethod" value="折り返し電話で決める"> 折り返し電話で決める</label>
-    </fieldset>
-    <div class="contact-field" id="trial-date-field" hidden>
+    <div class="contact-field">
       <label for="trial-date">希望日 <span class="contact-required">必須</span></label>
-      <select id="trial-date" name="preferredDate" disabled>
+      <select id="trial-date" name="preferredDate" required>
         <option value="">選択してください</option>
         {% for year in site.data.schedule.years %}
         {% for month in year.months %}
@@ -71,6 +66,7 @@ redirect_from:
         {% endfor %}
         {% endfor %}
         {% endfor %}
+        <option value="__callback__">折り返し電話で決める</option>
       </select>
       {% if future_count == 0 %}
       <p class="contact-note">現在、選択できる稽古日がありません。「折り返し電話で決める」をお選びください。</p>

@@ -8,7 +8,6 @@
 
     var status = document.getElementById("trial-status");
     var submitButton = document.getElementById("trial-submit");
-    var dateField = document.getElementById("trial-date-field");
     var dateSelect = document.getElementById("trial-date");
     var startedAt = Date.now();
 
@@ -16,22 +15,6 @@
         var checked = form.querySelector('input[name="' + name + '"]:checked');
         return checked ? checked.value : "";
     }
-
-    function updateDateField() {
-        var useLessonDate = selectedValue("dateMethod") === "稽古日から選ぶ";
-        dateField.hidden = !useLessonDate;
-        dateSelect.disabled = !useLessonDate;
-        dateSelect.required = useLessonDate;
-        if (!useLessonDate) {
-            dateSelect.value = "";
-        }
-    }
-
-    var methodInputs = form.querySelectorAll('input[name="dateMethod"]');
-    for (var i = 0; i < methodInputs.length; i++) {
-        methodInputs[i].addEventListener("change", updateDateField);
-    }
-    updateDateField();
 
     function showStatus(message, isSuccess) {
         status.textContent = message;
@@ -48,13 +31,13 @@
             return;
         }
 
-        var dateMethod = selectedValue("dateMethod");
+        var useCallback = dateSelect.value === "__callback__";
         var payload = {
             name: form.elements.name.value,
             ageGroup: selectedValue("ageGroup"),
             phone: form.elements.phone.value,
-            dateMethod: dateMethod,
-            preferredDate: dateMethod === "稽古日から選ぶ" ? dateSelect.value : "",
+            dateMethod: useCallback ? "折り返し電話で決める" : "稽古日から選ぶ",
+            preferredDate: useCallback ? "" : dateSelect.value,
             website: form.elements.website.value,
             startedAt: startedAt,
         };
@@ -79,7 +62,6 @@
                 }
 
                 form.reset();
-                updateDateField();
                 startedAt = Date.now();
                 showStatus("送信しました。ありがとうございます。日程について、折り返しお電話でご連絡します。\nお申し込みいただいた希望日が、そのまま体験・見学の日になるとは限りませんので、ご了承ください。", true);
             })
