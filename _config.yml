@@ -6,6 +6,8 @@ baseurl: ""
 timezone: Asia/Tokyo
 # お問い合わせフォームの送信先（GASウェブアプリの /exec URL）
 contact_form_endpoint: "https://script.google.com/macros/s/AKfycbxaKwQQnqbLcezsaXBn4cGYJ_PnPtq9ANwfe0Ikdlwc9nZVGdqDmNuJ7j1AnWV0aKKEfQ/exec"
+# 体験・見学フォームの送信先（GASウェブアプリの /exec URL、未設定の間は送信できない）
+trial_form_endpoint: ""
 future: true
 permalink: pretty
 plugins:

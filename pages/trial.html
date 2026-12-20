@@ -1,0 +1,92 @@
+---
+layout: page
+title: 体験・見学
+description: 寿書道教室の体験・見学のお申し込みフォームです。
+lead: 体験・見学をご希望の方は、こちらのフォームからお申し込みください。
+permalink: /trial/
+redirect_from:
+    - /pages/trial.html
+    - /pages/trial/
+---
+
+<section aria-labelledby="trial-guide-title">
+  <h2 class="section-title" id="trial-guide-title">希望日の決め方</h2>
+  <p>希望日は、次のどちらかの方法でお受けします。</p>
+  <ul>
+    <li>稽古日から選ぶ：<a href="{{ '/schedule/' | relative_url }}">稽古日</a>の中から、ご希望の日をお選びください。</li>
+    <li>折り返し電話で決める：お申し込みのあと、教室からお電話します。お電話で相談しながら日を決めます。</li>
+  </ul>
+  <p>お申し込みいただいた希望日が、そのまま体験・見学の日になるとは限りません。教室の都合により、別の日をお願いする場合があります。日程は、折り返しのお電話で決まった内容が正式なものとなります。</p>
+</section>
+
+<section aria-labelledby="trial-form-title">
+  <h2 class="section-title" id="trial-form-title">体験・見学申し込みフォーム</h2>
+  {% assign today = site.time | date: "%Y-%m-%d" %}
+  {% assign future_count = 0 %}
+  {% for year in site.data.schedule.years %}
+  {% for month in year.months %}
+  {% for date in month.dates %}
+  {% if date.day %}{% assign day = date.day %}{% else %}{% assign day = date %}{% endif %}
+  {% capture raw_date %}{{ year.year }}-{{ month.month }}-{{ day }}{% endcapture %}
+  {% assign lesson_date = raw_date | date: "%Y-%m-%d" %}
+  {% if lesson_date >= today %}{% assign future_count = future_count | plus: 1 %}{% endif %}
+  {% endfor %}
+  {% endfor %}
+  {% endfor %}
+  <form class="contact-form" id="trial-form" data-endpoint="{{ site.trial_form_endpoint }}" method="post">
+    <div class="contact-field">
+      <label for="trial-name">名前 <span class="contact-required">必須</span></label>
+      <input id="trial-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+    </div>
+    <fieldset class="contact-field trial-fieldset">
+      <legend>高校生以上か未満か <span class="contact-required">必須</span></legend>
+      <label class="contact-radio"><input type="radio" name="ageGroup" value="高校生以上" required> 高校生以上</label>
+      <label class="contact-radio"><input type="radio" name="ageGroup" value="高校生未満"> 高校生未満</label>
+    </fieldset>
+    <div class="contact-field">
+      <label for="trial-phone">電話番号 <span class="contact-required">必須</span></label>
+      <input id="trial-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9\-]+" title="数字とハイフンで入力してください" required>
+      <p class="contact-note">日程のご連絡のため、教室から折り返しお電話します。</p>
+    </div>
+    <fieldset class="contact-field trial-fieldset">
+      <legend>希望日の決め方 <span class="contact-required">必須</span></legend>
+      <label class="contact-radio"><input type="radio" name="dateMethod" value="稽古日から選ぶ" required{% if future_count == 0 %} disabled{% endif %}> 稽古日から選ぶ</label>
+      <label class="contact-radio"><input type="radio" name="dateMethod" value="折り返し電話で決める"> 折り返し電話で決める</label>
+    </fieldset>
+    <div class="contact-field" id="trial-date-field" hidden>
+      <label for="trial-date">希望日 <span class="contact-required">必須</span></label>
+      <select id="trial-date" name="preferredDate" disabled>
+        <option value="">選択してください</option>
+        {% for year in site.data.schedule.years %}
+        {% for month in year.months %}
+        {% for date in month.dates %}
+        {% if date.day %}{% assign day = date.day %}{% assign lesson_time = date.time | default: site.data.schedule.time %}{% else %}{% assign day = date %}{% assign lesson_time = site.data.schedule.time %}{% endif %}
+        {% capture raw_date %}{{ year.year }}-{{ month.month }}-{{ day }}{% endcapture %}
+        {% assign lesson_date = raw_date | date: "%Y-%m-%d" %}
+        {% if lesson_date >= today %}
+        {% assign weekday_index = lesson_date | date: "%w" | plus: 0 %}
+        {% assign weekday = "日月火水木金土" | slice: weekday_index, 1 %}
+        <option value="{{ lesson_date }}">{{ year.year }}年{{ month.month }}月{{ day }}日（{{ weekday }}） {{ lesson_time }}</option>
+        {% endif %}
+        {% endfor %}
+        {% endfor %}
+        {% endfor %}
+      </select>
+      {% if future_count == 0 %}
+      <p class="contact-note">現在、選択できる稽古日がありません。「折り返し電話で決める」をお選びください。</p>
+      {% endif %}
+      <p class="contact-note">希望日がそのまま体験・見学の日になるとは限りません。日程は折り返しのお電話で決まります。</p>
+    </div>
+    <div class="contact-honeypot" aria-hidden="true">
+      <label for="trial-website">ウェブサイト</label>
+      <input id="trial-website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <p class="contact-note">送信内容は、体験・見学の日程連絡のために使用します。</p>
+    <p class="contact-status" id="trial-status" role="status" aria-live="polite" hidden></p>
+    <button class="button button-primary contact-submit" id="trial-submit" type="submit">送信する</button>
+  </form>
+  <noscript>
+    <p>フォームの送信にはJavaScriptが必要です。JavaScriptを有効にするか、LINE公式アカウントからお問い合わせください。</p>
+  </noscript>
+</section>
+<script src="{{ '/assets/js/trial-form.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
