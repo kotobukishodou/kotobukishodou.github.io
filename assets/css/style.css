@@ -634,7 +634,7 @@ a.more:hover { text-decoration: underline; }
 }
 .trial-phone-callout {
   margin: 0 0 32px;
-  padding: 20px 24px;
+  padding: 14px 20px;
   border: 2px solid var(--accent);
   background: var(--soft);
   text-align: center;
@@ -642,11 +642,10 @@ a.more:hover { text-decoration: underline; }
 .trial-phone-title {
   margin: 0;
   font-weight: 700;
-  font-size: 1.1rem;
 }
 .trial-phone-number {
-  margin: 6px 0;
-  font-size: 1.7rem;
+  margin: 4px 0;
+  font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.4;
 }
