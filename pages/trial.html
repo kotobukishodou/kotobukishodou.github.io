@@ -9,10 +9,15 @@ redirect_from:
 - /pages/trial/
 ---
 
-<div class="trial-phone-callout">
-  <p class="trial-phone-title">お電話でのお申し込みもできます</p>
-  <p class="trial-phone-number"><a href="tel:0000000000">000-0000-0000</a>（テストデータ）</p>
-  <p class="trial-phone-note">フォームを使わず、お電話で直接お申し込みいただけます。</p>
+<div class="trial-apply-methods">
+  <div class="trial-apply-method">
+    <p class="trial-apply-method-title">フォームで申し込む</p>
+    <p class="trial-apply-method-body"><a href="#trial-form">このページのフォーム</a>からお申し込みください。</p>
+  </div>
+  <div class="trial-apply-method">
+    <p class="trial-apply-method-title">電話で申し込む</p>
+    <p class="trial-apply-method-body"><a href="tel:0000000000">000-0000-0000</a>（テストデータ）</p>
+  </div>
 </div>
 
 <section aria-labelledby="trial-content-title">
@@ -56,11 +61,7 @@ redirect_from:
 
 <section aria-labelledby="trial-form-title">
   <h2 class="section-title" id="trial-form-title">体験・見学申し込みフォーム</h2>
-  <div class="trial-phone-callout">
-    <p class="trial-phone-title">お電話でのお申し込みもできます</p>
-    <p class="trial-phone-number"><a href="tel:0000000000">000-0000-0000</a>（テストデータ）</p>
-    <p class="trial-phone-note">フォームを使わず、お電話で直接お申し込みいただけます。</p>
-  </div>
+
   {% assign today = site.time | date: "%Y-%m-%d" %}
   {% assign future_count = 0 %}
   {% for year in site.data.schedule.years %}
