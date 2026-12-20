@@ -71,6 +71,7 @@
             phone: form.elements.phone.value,
             dateMethod: useCallback ? "折り返し電話で決める" : "稽古日から選ぶ",
             preferredDates: useCallback ? [] : dates,
+            note: form.elements.note.value,
             website: form.elements.website.value,
             startedAt: startedAt,
         };
