@@ -9,6 +9,12 @@ redirect_from:
     - /pages/trial/
 ---
 
+<div class="trial-phone-callout">
+  <p class="trial-phone-title">お電話でのお申し込みもできます</p>
+  <p class="trial-phone-number"><a href="tel:0000000000">000-0000-0000</a>（テストデータ）</p>
+  <p class="trial-phone-note">フォームを使わず、お電話で直接お申し込みいただけます。</p>
+</div>
+
 <section aria-labelledby="trial-content-title">
   <h2 class="section-title" id="trial-content-title">体験の内容</h2>
   <p>毛筆・硬筆を体験できます。<br>
@@ -50,7 +56,11 @@ redirect_from:
 
 <section aria-labelledby="trial-form-title">
   <h2 class="section-title" id="trial-form-title">体験・見学申し込みフォーム</h2>
-  <p>フォームを使わず、お電話で直接お申し込みいただいても構いません。電話：000-0000-0000（テストデータ）</p>
+  <div class="trial-phone-callout">
+    <p class="trial-phone-title">お電話でのお申し込みもできます</p>
+    <p class="trial-phone-number"><a href="tel:0000000000">000-0000-0000</a>（テストデータ）</p>
+    <p class="trial-phone-note">フォームを使わず、お電話で直接お申し込みいただけます。</p>
+  </div>
   {% assign today = site.time | date: "%Y-%m-%d" %}
   {% assign future_count = 0 %}
   {% for year in site.data.schedule.years %}

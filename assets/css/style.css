@@ -632,6 +632,33 @@ a.more:hover { text-decoration: underline; }
 .contact-field[hidden] {
   display: none;
 }
+.trial-phone-callout {
+  margin: 0 0 32px;
+  padding: 20px 24px;
+  border: 2px solid var(--accent);
+  background: var(--soft);
+  text-align: center;
+}
+.trial-phone-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.trial-phone-number {
+  margin: 6px 0;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.trial-phone-number a {
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+.trial-phone-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
 .trial-fieldset {
   margin: 0;
   padding: 0;
