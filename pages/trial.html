@@ -5,8 +5,8 @@ description: 寿書道教室の体験・見学のお申し込みフォームで�
 lead: 体験・見学をご希望の方は、こちらのフォームからお申し込みください。
 permalink: /trial/
 redirect_from:
-    - /pages/trial.html
-    - /pages/trial/
+- /pages/trial.html
+- /pages/trial/
 ---
 
 <section aria-labelledby="trial-guide-title">
@@ -35,21 +35,21 @@ redirect_from:
   {% endfor %}
   <form class="contact-form" id="trial-form" data-endpoint="{{ site.trial_form_endpoint }}" method="post">
     <div class="contact-field">
-      <label for="trial-name">名前 <span class="contact-required">必須</span></label>
+      <label for="trial-name">お名前<span class="contact-required">必須</span></label>
       <input id="trial-name" name="name" type="text" autocomplete="name" maxlength="100" required>
     </div>
     <fieldset class="contact-field trial-fieldset">
-      <legend>高校生以上か未満か <span class="contact-required">必須</span></legend>
+      <legend>体験する方のご年齢<span class="contact-required">必須</span></legend>
       <label class="contact-radio"><input type="radio" name="ageGroup" value="高校生以上" required> 高校生以上</label>
       <label class="contact-radio"><input type="radio" name="ageGroup" value="高校生未満"> 高校生未満</label>
     </fieldset>
     <div class="contact-field">
-      <label for="trial-phone">電話番号 <span class="contact-required">必須</span></label>
+      <label for="trial-phone">お電話番号<span class="contact-required">必須</span></label>
       <input id="trial-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" pattern="[0-9\-]+" title="数字とハイフンで入力してください" required>
       <p class="contact-note">日程のご連絡のため、教室から折り返しお電話します。</p>
     </div>
     <fieldset class="contact-field trial-fieldset">
-      <legend>希望日（複数選択できます） <span class="contact-required">必須</span></legend>
+      <legend>ご希望日（複数選択できます） <span class="contact-required">必須</span></legend>
       {% for year in site.data.schedule.years %}
       {% for month in year.months %}
       {% for date in month.dates %}
@@ -68,7 +68,7 @@ redirect_from:
       {% if future_count == 0 %}
       <p class="contact-note">現在、選択できる稽古日がありません。「折り返し電話で決める」をお選びください。</p>
       {% endif %}
-      <p class="contact-note">希望日がそのまま体験・見学の日になるとは限りません。日程は折り返しのお電話で決まります。</p>
+      <p class="contact-note">希望日がそのまま体験・見学の日になるとは限りません。日程は折り返しのお電話でご案内いたします。</p>
     </fieldset>
     <div class="contact-field">
       <label for="trial-note">備考（任意）</label>
@@ -84,7 +84,7 @@ redirect_from:
     <button class="button button-primary contact-submit" id="trial-submit" type="submit">送信する</button>
   </form>
   <noscript>
-    <p>フォームの送信にはJavaScriptが必要です。JavaScriptを有効にするか、LINE公式アカウントからお問い合わせください。</p>
+    <p>フォームの送信にはJavaScriptが必要です。JavaScriptを有効にしてください。</p>
   </noscript>
 </section>
 <script src="{{ '/assets/js/trial-form.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
